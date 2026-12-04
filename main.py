@@ -268,8 +268,8 @@ def main(argv):
     if len(argv) >= 3:
         process(argv[1], argv[2])
         return 0
-    in_dir = "/input"
-    out_dir = "/output"
+    in_dir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     names = sorted(fn for fn in os.listdir(in_dir) if fn.endswith(".in"))
     os.makedirs(out_dir, exist_ok=True)
     for fn in names:
